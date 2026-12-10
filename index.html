@@ -203,6 +203,26 @@
         margin-top: 10px;
         color: var(--muted);
         font-size: 14px;
+        line-height: 1.5;
+      }
+      .meta.truncated {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .read-more-btn {
+        display: inline;
+        background: none;
+        border: none;
+        color: var(--pop);
+        cursor: pointer;
+        padding: 0;
+        font: inherit;
+        margin-top: 6px;
+      }
+      .read-more-btn:hover {
+        text-decoration: underline;
       }
 
       footer {
@@ -242,7 +262,9 @@
         <nav class="links" aria-label="social links">
           <a target="_blank" href="https://adrianaea.com">Website</a>
           <a target="_blank" href="https://github.com/adrianaea">GitHub</a>
-          <a target="_blank" href="https://www.linkedin.com/in/adrianaea/">LinkedIn</a>
+          <a target="_blank" href="https://www.linkedin.com/in/adrianaea/"
+            >LinkedIn</a
+          >
           <a target="_blank" href="mailto:adrianaeabreu@gmail.com">Email</a>
         </nav>
       </header>
@@ -335,6 +357,14 @@
           embed: "https://adrianaea.github.io/blackfriday/",
           thumb: "assets/blackfriday.png",
           desc: "A culture-jamming browser game about Black Friday. You are an ordinary shopper who has had enough of disappointing sales, so you take over the mall's ads and give shoppers the deals they deserve. Security keeps trying to restore the original ads, and the crowd has to stay balanced: too quiet and nobody shows up, too many great deals and the mall descends into chaos.",
+          tags: ["p5.js", "Game", "Other"],
+        },
+        {
+          title: "Re Member",
+          type: "p5",
+          embed: "https://adrianaea.github.io/remember/",
+          thumb: "assets/remember.jpeg",
+          desc: "This project is about how people reconstruct and interpret memories differently. Participants are presented with a collection of short video clips drawn from nostalgic home-video footage, represented as floating memory bubbles. They can pop and replace fragments, then arrange five selected clips into a sequence that reflects how they choose to remember the moments.",
           tags: ["p5.js", "Other"],
         },
       ];
@@ -398,9 +428,28 @@
         h3.textContent = project.title;
         body.appendChild(h3);
         const meta = document.createElement("div");
-        meta.className = "meta";
+        meta.className = "meta truncated";
         meta.textContent = project.desc || "";
         body.appendChild(meta);
+
+        // Add read more button if description is long
+        if ((project.desc || "").length > 150) {
+          const readMoreBtn = document.createElement("button");
+          readMoreBtn.className = "read-more-btn";
+          readMoreBtn.textContent = "read more...";
+          readMoreBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isExpanded = meta.classList.contains("truncated");
+            if (isExpanded) {
+              meta.classList.remove("truncated");
+              readMoreBtn.textContent = "read less";
+            } else {
+              meta.classList.add("truncated");
+              readMoreBtn.textContent = "read more...";
+            }
+          });
+          body.appendChild(readMoreBtn);
+        }
 
         if (project.tags?.length) {
           const tags = document.createElement("div");
